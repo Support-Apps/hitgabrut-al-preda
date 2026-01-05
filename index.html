@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💔 התגברות על פרידה</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Heebo', sans-serif;
+        }
+        
+        body {
+            background: #FFF5F7;
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .header h1 {
+            font-size: 1.8em;
+            color: #D4A574;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #888;
+            font-size: 1.1em;
+        }
+        
+        .icon-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .main-icon {
+            font-size: 70px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .emergency-btn {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            padding: 25px;
+            background: #FFB6C1;
+            border: none;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 1.4em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 182, 193, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .emergency-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 182, 193, 0.5);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #D4A574;
+            font-size: 1.2em;
+            margin: 25px 0 15px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 15px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+        
+        .power-button {
+            background: #fff;
+            border: 2px solid #FFB6C1;
+            border-radius: 15px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .power-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 182, 193, 0.3);
+            background: #FFF0F3;
+        }
+        
+        .power-button.mint { border-color: #B8E6D4; }
+        .power-button.mint:hover { background: #F0FFF8; }
+        
+        .power-button.gold { border-color: #D4A574; }
+        .power-button.gold:hover { background: #FFFAF5; }
+        
+        .button-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .button-title {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #FFF5F7;
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .overlay.active {
+            display: flex;
+        }
+        
+        .overlay-content {
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+        
+        .close-overlay {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #FFB6C1;
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .animation-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+        }
+        
+        .animation-text {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            min-height: 60px;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #FFE4EC;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 6px;
+            transition: width 0.5s ease;
+            background: #B8E6D4;
+        }
+        
+        .install-btn {
+            background: #B8E6D4;
+            border: none;
+            color: #333;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .install-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(184, 230, 212, 0.5);
+        }
+        
+        .install-btn:disabled {
+            background: #ddd;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .completion-message {
+            display: none;
+            padding: 20px;
+            background: #fff;
+            border: 2px solid #B8E6D4;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .completion-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .affirmation-box {
+            background: #fff;
+            border: 2px solid #D4A574;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .affirmation-text {
+            font-size: 1.1em;
+            color: #D4A574;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        .master-btn {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #D4A574;
+            border: none;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(212, 165, 116, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .master-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 165, 116, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💔 התגברות על פרידה</h1>
+        <p>ריפוי מיידי ושחרור</p>
+    </div>
+    
+    <div class="icon-container">
+        <span class="main-icon">🦋</span>
+    </div>
+    
+    <button class="emergency-btn" onclick="startProcess('emergency')">
+        🆘 התגברות מיידית עכשיו
+    </button>
+    
+    <div class="affirmation-box">
+        <div class="affirmation-text">
+            💜 הפרידה היא התחלה של משהו חדש
+        </div>
+    </div>
+    
+    <div class="section-title">💔 הסרת כאב הפרידה</div>
+    <div class="buttons-grid">
+        <div class="power-button" onclick="startProcess('heartache')">
+            <span class="button-icon">💔</span>
+            <div class="button-title">כאב בלב</div>
+        </div>
+        <div class="power-button mint" onclick="startProcess('longing')">
+            <span class="button-icon">😢</span>
+            <div class="button-title">געגועים</div>
+        </div>
+        <div class="power-button gold" onclick="startProcess('memories')">
+            <span class="button-icon">🖼️</span>
+            <div class="button-title">זיכרונות כואבים</div>
+        </div>
+        <div class="power-button" onclick="startProcess('whatIf')">
+            <span class="button-icon">❓</span>
+            <div class="button-title">מה אם...</div>
+        </div>
+    </div>
+    
+    <div class="section-title">🔗 שחרור קשרים רגשיים</div>
+    <div class="buttons-grid">
+        <div class="power-button mint" onclick="startProcess('attachment')">
+            <span class="button-icon">⛓️</span>
+            <div class="button-title">היקשרות</div>
+        </div>
+        <div class="power-button gold" onclick="startProcess('falseHope')">
+            <span class="button-icon">🌫️</span>
+            <div class="button-title">תקווה שווא</div>
+        </div>
+        <div class="power-button" onclick="startProcess('checking')">
+            <span class="button-icon">📱</span>
+            <div class="button-title">בדיקת רשתות</div>
+        </div>
+        <div class="power-button mint" onclick="startProcess('waiting')">
+            <span class="button-icon">⏳</span>
+            <div class="button-title">המתנה שיחזור</div>
+        </div>
+    </div>
+    
+    <div class="section-title">🧠 שחרור מחשבות</div>
+    <div class="buttons-grid">
+        <div class="power-button gold" onclick="startProcess('obsessing')">
+            <span class="button-icon">🔄</span>
+            <div class="button-title">מחשבות חוזרות</div>
+        </div>
+        <div class="power-button" onclick="startProcess('blame')">
+            <span class="button-icon">👆</span>
+            <div class="button-title">האשמה עצמית</div>
+        </div>
+        <div class="power-button mint" onclick="startProcess('rejection')">
+            <span class="button-icon">🚫</span>
+            <div class="button-title">תחושת דחיה</div>
+        </div>
+        <div class="power-button gold" onclick="startProcess('notEnough')">
+            <span class="button-icon">📉</span>
+            <div class="button-title">לא מספיק טובה</div>
+        </div>
+    </div>
+    
+    <div class="section-title">✨ התקנת ריפוי</div>
+    <div class="buttons-grid">
+        <div class="power-button" onclick="startProcess('selfLove')">
+            <span class="button-icon">💗</span>
+            <div class="button-title">אהבה עצמית</div>
+        </div>
+        <div class="power-button mint" onclick="startProcess('closure')">
+            <span class="button-icon">🚪</span>
+            <div class="button-title">סגירת מעגל</div>
+        </div>
+        <div class="power-button gold" onclick="startProcess('newBeginning')">
+            <span class="button-icon">🌅</span>
+            <div class="button-title">התחלה חדשה</div>
+        </div>
+        <div class="power-button" onclick="startProcess('freedom')">
+            <span class="button-icon">🦋</span>
+            <div class="button-title">חופש ושחרור</div>
+        </div>
+    </div>
+    
+    <button class="master-btn" onclick="startProcess('fullHealing')">
+        🌟 ריפוי מלא מהפרידה
+    </button>
+
+    <!-- Emergency Overlay -->
+    <div class="overlay" id="emergencyOverlay">
+        <button class="close-overlay" onclick="closeOverlay('emergency')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="emergencyIcon">🆘</div>
+            <div class="animation-text" id="emergencyText">מתחילה התגברות מיידית...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="emergencyProgress"></div>
+            </div>
+            <button class="install-btn" id="emergencyBtn" onclick="runProcess('emergency')">🦋 התחל/י עכשיו</button>
+            <div class="completion-message" id="emergencyComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ ההתגברות המיידית הושלמה!</p>
+                <p style="color: #666;">והוחלפה בשלווה, כוח פנימי ותקווה.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heartache Overlay -->
+    <div class="overlay" id="heartacheOverlay">
+        <button class="close-overlay" onclick="closeOverlay('heartache')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="heartacheIcon">💔</div>
+            <div class="animation-text" id="heartacheText">מזהה את הכאב בלב...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="heartacheProgress"></div>
+            </div>
+            <button class="install-btn" id="heartacheBtn" onclick="runProcess('heartache')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="heartacheComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ כאב הלב הוסר!</p>
+                <p style="color: #666;">והוחלף בשלום פנימי ולב שלם.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Longing Overlay -->
+    <div class="overlay" id="longingOverlay">
+        <button class="close-overlay" onclick="closeOverlay('longing')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="longingIcon">😢</div>
+            <div class="animation-text" id="longingText">מזהה את הגעגועים...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="longingProgress"></div>
+            </div>
+            <button class="install-btn" id="longingBtn" onclick="runProcess('longing')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="longingComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ הגעגועים הוסרו!</p>
+                <p style="color: #666;">והוחלפו בשלווה ונוכחות ברגע הנוכחי.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memories Overlay -->
+    <div class="overlay" id="memoriesOverlay">
+        <button class="close-overlay" onclick="closeOverlay('memories')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="memoriesIcon">🖼️</div>
+            <div class="animation-text" id="memoriesText">מזהה זיכרונות כואבים...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="memoriesProgress"></div>
+            </div>
+            <button class="install-btn" id="memoriesBtn" onclick="runProcess('memories')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="memoriesComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ הזיכרונות הכואבים נוטרלו!</p>
+                <p style="color: #666;">והוחלפו בשלום עם העבר וזיכרונות ניטרליים.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatIf Overlay -->
+    <div class="overlay" id="whatIfOverlay">
+        <button class="close-overlay" onclick="closeOverlay('whatIf')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="whatIfIcon">❓</div>
+            <div class="animation-text" id="whatIfText">מזהה מחשבות "מה אם"...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="whatIfProgress"></div>
+            </div>
+            <button class="install-btn" id="whatIfBtn" onclick="runProcess('whatIf')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="whatIfComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ מחשבות "מה אם" הוסרו!</p>
+                <p style="color: #666;">והוחלפו בקבלה ואמון בתהליך החיים.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attachment Overlay -->
+    <div class="overlay" id="attachmentOverlay">
+        <button class="close-overlay" onclick="closeOverlay('attachment')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="attachmentIcon">⛓️</div>
+            <div class="animation-text" id="attachmentText">מזהה היקשרות רגשית...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="attachmentProgress"></div>
+            </div>
+            <button class="install-btn" id="attachmentBtn" onclick="runProcess('attachment')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="attachmentComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ ההיקשרות הלא בריאה הוסרה!</p>
+                <p style="color: #666;">והוחלפה בחופש רגשי והתקשרות בריאה לעצמך.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- False Hope Overlay -->
+    <div class="overlay" id="falseHopeOverlay">
+        <button class="close-overlay" onclick="closeOverlay('falseHope')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="falseHopeIcon">🌫️</div>
+            <div class="animation-text" id="falseHopeText">מזהה תקווה שווא...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="falseHopeProgress"></div>
+            </div>
+            <button class="install-btn" id="falseHopeBtn" onclick="runProcess('falseHope')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="falseHopeComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ התקווה השווא הוסרה!</p>
+                <p style="color: #666;">והוחלפה בתקווה אמיתית לעתיד טוב יותר.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checking Overlay -->
+    <div class="overlay" id="checkingOverlay">
+        <button class="close-overlay" onclick="closeOverlay('checking')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="checkingIcon">📱</div>
+            <div class="animation-text" id="checkingText">מזהה דחף לבדוק רשתות...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="checkingProgress"></div>
+            </div>
+            <button class="install-btn" id="checkingBtn" onclick="runProcess('checking')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="checkingComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ הדחף לבדוק הוסר!</p>
+                <p style="color: #666;">והוחלף בשקט נפשי והתמקדות בעצמך.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Waiting Overlay -->
+    <div class="overlay" id="waitingOverlay">
+        <button class="close-overlay" onclick="closeOverlay('waiting')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="waitingIcon">⏳</div>
+            <div class="animation-text" id="waitingText">מזהה המתנה שיחזור...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="waitingProgress"></div>
+            </div>
+            <button class="install-btn" id="waitingBtn" onclick="runProcess('waiting')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="waitingComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ ההמתנה הוסרה!</p>
+                <p style="color: #666;">והוחלפה בחיים מלאים בהווה ופתיחות לחדש.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Obsessing Overlay -->
+    <div class="overlay" id="obsessingOverlay">
+        <button class="close-overlay" onclick="closeOverlay('obsessing')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="obsessingIcon">🔄</div>
+            <div class="animation-text" id="obsessingText">מזהה מחשבות חוזרות...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="obsessingProgress"></div>
+            </div>
+            <button class="install-btn" id="obsessingBtn" onclick="runProcess('obsessing')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="obsessingComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ המחשבות החוזרות הוסרו!</p>
+                <p style="color: #666;">והוחלפו במחשבות חיוביות ושקט מנטלי.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blame Overlay -->
+    <div class="overlay" id="blameOverlay">
+        <button class="close-overlay" onclick="closeOverlay('blame')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="blameIcon">👆</div>
+            <div class="animation-text" id="blameText">מזהה האשמה עצמית...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="blameProgress"></div>
+            </div>
+            <button class="install-btn" id="blameBtn" onclick="runProcess('blame')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="blameComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ ההאשמה העצמית הוסרה!</p>
+                <p style="color: #666;">והוחלפה בחמלה עצמית וסליחה.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rejection Overlay -->
+    <div class="overlay" id="rejectionOverlay">
+        <button class="close-overlay" onclick="closeOverlay('rejection')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="rejectionIcon">🚫</div>
+            <div class="animation-text" id="rejectionText">מזהה תחושת דחיה...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="rejectionProgress"></div>
+            </div>
+            <button class="install-btn" id="rejectionBtn" onclick="runProcess('rejection')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="rejectionComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ תחושת הדחיה הוסרה!</p>
+                <p style="color: #666;">והוחלפה בקבלה עצמית וידיעה שאת ראויה.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Not Enough Overlay -->
+    <div class="overlay" id="notEnoughOverlay">
+        <button class="close-overlay" onclick="closeOverlay('notEnough')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="notEnoughIcon">📉</div>
+            <div class="animation-text" id="notEnoughText">מזהה תחושת "לא מספיק"...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="notEnoughProgress"></div>
+            </div>
+            <button class="install-btn" id="notEnoughBtn" onclick="runProcess('notEnough')">🗑️ התחל/י הסרה</button>
+            <div class="completion-message" id="notEnoughComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ תחושת "לא מספיק" הוסרה!</p>
+                <p style="color: #666;">והוחלפה בידיעה עמוקה שאת מושלמת כמו שאת.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Self Love Overlay -->
+    <div class="overlay" id="selfLoveOverlay">
+        <button class="close-overlay" onclick="closeOverlay('selfLove')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="selfLoveIcon">💗</div>
+            <div class="animation-text" id="selfLoveText">מתקינה אהבה עצמית...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="selfLoveProgress"></div>
+            </div>
+            <button class="install-btn" id="selfLoveBtn" onclick="runProcess('selfLove')">💗 התחל/י התקנה</button>
+            <div class="completion-message" id="selfLoveComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ אהבה עצמית הותקנה!</p>
+                <p style="color: #666;">אהבה עמוקה ובלתי מותנית לעצמך פועלת.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Closure Overlay -->
+    <div class="overlay" id="closureOverlay">
+        <button class="close-overlay" onclick="closeOverlay('closure')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="closureIcon">🚪</div>
+            <div class="animation-text" id="closureText">מתקינה סגירת מעגל...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="closureProgress"></div>
+            </div>
+            <button class="install-btn" id="closureBtn" onclick="runProcess('closure')">🚪 התחל/י התקנה</button>
+            <div class="completion-message" id="closureComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ סגירת מעגל הושלמה!</p>
+                <p style="color: #666;">שלום עם העבר ומוכנות להמשיך הלאה.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Beginning Overlay -->
+    <div class="overlay" id="newBeginningOverlay">
+        <button class="close-overlay" onclick="closeOverlay('newBeginning')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="newBeginningIcon">🌅</div>
+            <div class="animation-text" id="newBeginningText">מתקינה התחלה חדשה...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="newBeginningProgress"></div>
+            </div>
+            <button class="install-btn" id="newBeginningBtn" onclick="runProcess('newBeginning')">🌅 התחל/י התקנה</button>
+            <div class="completion-message" id="newBeginningComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ התחלה חדשה הותקנה!</p>
+                <p style="color: #666;">התרגשות ופתיחות לפרק הבא בחיים.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Freedom Overlay -->
+    <div class="overlay" id="freedomOverlay">
+        <button class="close-overlay" onclick="closeOverlay('freedom')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="freedomIcon">🦋</div>
+            <div class="animation-text" id="freedomText">מתקינה חופש ושחרור...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="freedomProgress"></div>
+            </div>
+            <button class="install-btn" id="freedomBtn" onclick="runProcess('freedom')">🦋 התחל/י התקנה</button>
+            <div class="completion-message" id="freedomComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ חופש ושחרור הותקנו!</p>
+                <p style="color: #666;">קלילות, חופש ושמחת חיים.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Healing Overlay -->
+    <div class="overlay" id="fullHealingOverlay">
+        <button class="close-overlay" onclick="closeOverlay('fullHealing')">✕</button>
+        <div class="overlay-content">
+            <div class="animation-icon" id="fullHealingIcon">🌟</div>
+            <div class="animation-text" id="fullHealingText">מתחילה ריפוי מלא מהפרידה...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="fullHealingProgress"></div>
+            </div>
+            <button class="install-btn" id="fullHealingBtn" onclick="runProcess('fullHealing')">🌟 התחל/י ריפוי מלא</button>
+            <div class="completion-message" id="fullHealingComplete">
+                <p style="font-size: 1.2em; margin-bottom: 10px; color: #D4A574;">✅ הריפוי המלא הושלם!</p>
+                <p style="color: #666;">והוחלף בלב שלם, אהבה עצמית, חופש ותקווה לעתיד מזהיר.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const processStages = {
+            emergency: [
+                { percent: 10, text: '🆘 מזהה את המשבר הרגשי...', icon: '🆘' },
+                { percent: 20, text: '💔 אוספת את כל הכאב...', icon: '💔' },
+                { percent: 30, text: '😢 משחררת את הדמעות...', icon: '😢' },
+                { percent: 40, text: '🌊 מנקה גלי רגש...', icon: '🌊' },
+                { percent: 50, text: '💨 משחררת מתח מהגוף...', icon: '💨' },
+                { percent: 60, text: '🕯️ מאירה אור בחושך...', icon: '🕯️' },
+                { percent: 70, text: '💪 מחזקת את הכוח הפנימי...', icon: '💪' },
+                { percent: 80, text: '🌸 מזרימה שלווה...', icon: '🌸' },
+                { percent: 90, text: '✨ מייצבת את הנפש...', icon: '✨' },
+                { percent: 100, text: '✅ ההתגברות המיידית הושלמה!', icon: '🦋' }
+            ],
+            heartache: [
+                { percent: 10, text: '💔 מזהה את הכאב בלב...', icon: '💔' },
+                { percent: 20, text: '🔍 מאתרת את מקור הכאב...', icon: '🔍' },
+                { percent: 30, text: '🌊 אוספת את כל הכאב...', icon: '🌊' },
+                { percent: 40, text: '💧 ממיסה את הכאב...', icon: '💧' },
+                { percent: 50, text: '🔥 שורפת את השאריות...', icon: '🔥' },
+                { percent: 60, text: '💨 משחררת לחלוטין...', icon: '💨' },
+                { percent: 70, text: '💗 ממלאה את הלב באור...', icon: '💗' },
+                { percent: 80, text: '🌸 מרפאה את הלב...', icon: '🌸' },
+                { percent: 90, text: '✨ משלימה את הריפוי...', icon: '✨' },
+                { percent: 100, text: '✅ כאב הלב הוסר!', icon: '💖' }
+            ],
+            longing: [
+                { percent: 10, text: '😢 מזהה את הגעגועים...', icon: '😢' },
+                { percent: 20, text: '🔍 מאתרת את מקור הגעגוע...', icon: '🔍' },
+                { percent: 30, text: '🌊 אוספת את כל הגעגועים...', icon: '🌊' },
+                { percent: 40, text: '💧 ממיסה את הגעגועים...', icon: '💧' },
+                { percent: 50, text: '💨 משחררת את הכמיהה...', icon: '💨' },
+                { percent: 60, text: '🌿 מנקה את הזיכרון הרגשי...', icon: '🌿' },
+                { percent: 70, text: '☀️ ממלאה באור ההווה...', icon: '☀️' },
+                { percent: 80, text: '🌸 מייצבת בנוכחות...', icon: '🌸' },
+                { percent: 90, text: '✨ משלימה את השחרור...', icon: '✨' },
+                { percent: 100, text: '✅ הגעגועים הוסרו!', icon: '😌' }
+            ],
+            memories: [
+                { percent: 10, text: '🖼️ מזהה זיכרונות כואבים...', icon: '🖼️' },
+                { percent: 20, text: '🔍 סורקת את הזיכרונות...', icon: '🔍' },
+                { percent: 30, text: '📦 אוספת את הזיכרונות...', icon: '📦' },
+                { percent: 40, text: '🔇 מנטרלת את הטעינה הרגשית...', icon: '🔇' },
+                { percent: 50, text: '🌫️ מטשטשת את הכאב...', icon: '🌫️' },
+                { percent: 60, text: '🧹 מנקה את השאריות...', icon: '🧹' },
+                { percent: 70, text: '📁 ארכוב ניטרלי...', icon: '📁' },
+                { percent: 80, text: '🌸 מייצבת את הזיכרון...', icon: '🌸' },
+                { percent: 90, text: '✨ משלימה את העיבוד...', icon: '✨' },
+                { percent: 100, text: '✅ הזיכרונות נוטרלו!', icon: '🖼️' }
+            ],
+            whatIf: [
+                { percent: 10, text: '❓ מזהה מחשבות "מה אם"...', icon: '❓' },
+                { percent: 20, text: '🔍 מאתרת את כל ה"מה אם"...', icon: '🔍' },
+                { percent: 30, text: '📝 רושמת את כולן...', icon: '📝' },
+                { percent: 40, text: '🔥 שורפת את הספקות...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את החרטות...', icon: '💨' },
+                { percent: 60, text: '🌿 מנקה את המחשבה...', icon: '🌿' },
+                { percent: 70, text: '☀️ מחליפה באמון...', icon: '☀️' },
+                { percent: 80, text: '🌸 מייצבת קבלה...', icon: '🌸' },
+                { percent: 90, text: '✨ משלימה את השחרור...', icon: '✨' },
+                { percent: 100, text: '✅ מחשבות "מה אם" הוסרו!', icon: '✅' }
+            ],
+            attachment: [
+                { percent: 10, text: '⛓️ מזהה היקשרות רגשית...', icon: '⛓️' },
+                { percent: 20, text: '🔍 מאתרת את החוטים הרגשיים...', icon: '🔍' },
+                { percent: 30, text: '✂️ חותכת את החוטים...', icon: '✂️' },
+                { percent: 40, text: '🔥 שורפת את הקשרים הישנים...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את ההיקשרות...', icon: '💨' },
+                { percent: 60, text: '🌿 מנקה את שאריות הקשר...', icon: '🌿' },
+                { percent: 70, text: '💗 מחברת אותך לעצמך...', icon: '💗' },
+                { percent: 80, text: '🦋 מתקינה חופש רגשי...', icon: '🦋' },
+                { percent: 90, text: '✨ משלימה את השחרור...', icon: '✨' },
+                { percent: 100, text: '✅ ההיקשרות הלא בריאה הוסרה!', icon: '🦋' }
+            ],
+            falseHope: [
+                { percent: 10, text: '🌫️ מזהה תקווה שווא...', icon: '🌫️' },
+                { percent: 20, text: '🔍 מאתרת אשליות...', icon: '🔍' },
+                { percent: 30, text: '📦 אוספת את האשליות...', icon: '📦' },
+                { percent: 40, text: '💨 מפזרת את הערפל...', icon: '💨' },
+                { percent: 50, text: '☀️ מביאה בהירות...', icon: '☀️' },
+                { percent: 60, text: '🪞 מראה את המציאות...', icon: '🪞' },
+                { percent: 70, text: '💪 מחזקת את הקבלה...', icon: '💪' },
+                { percent: 80, text: '🌈 מתקינה תקווה אמיתית...', icon: '🌈' },
+                { percent: 90, text: '✨ משלימה את התהליך...', icon: '✨' },
+                { percent: 100, text: '✅ התקווה השווא הוסרה!', icon: '🌅' }
+            ],
+            checking: [
+                { percent: 10, text: '📱 מזהה דחף לבדוק רשתות...', icon: '📱' },
+                { percent: 20, text: '🔍 מאתרת את מקור הדחף...', icon: '🔍' },
+                { percent: 30, text: '🧠 מזהה את הטריגר...', icon: '🧠' },
+                { percent: 40, text: '🔥 שורפת את הדחף...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את הצורך...', icon: '💨' },
+                { percent: 60, text: '🛡️ בונה הגנה מנטלית...', icon: '🛡️' },
+                { percent: 70, text: '💗 מפנה את תשומת הלב פנימה...', icon: '💗' },
+                { percent: 80, text: '🌸 מתקינה שקט נפשי...', icon: '🌸' },
+                { percent: 90, text: '✨ משלימה את השחרור...', icon: '✨' },
+                { percent: 100, text: '✅ הדחף לבדוק הוסר!', icon: '😌' }
+            ],
+            waiting: [
+                { percent: 10, text: '⏳ מזהה המתנה שיחזור...', icon: '⏳' },
+                { percent: 20, text: '🔍 מאתרת את התקווה הכוזבת...', icon: '🔍' },
+                { percent: 30, text: '🚪 סוגרת את הדלת...', icon: '🚪' },
+                { percent: 40, text: '🔥 שורפת את ההמתנה...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את הציפייה...', icon: '💨' },
+                { percent: 60, text: '☀️ פותחת חלון חדש...', icon: '☀️' },
+                { percent: 70, text: '🌈 ממלאה בהווה...', icon: '🌈' },
+                { percent: 80, text: '🦋 מתקינה חיים מלאים...', icon: '🦋' },
+                { percent: 90, text: '✨ משלימה את השחרור...', icon: '✨' },
+                { percent: 100, text: '✅ ההמתנה הוסרה!', icon: '🌅' }
+            ],
+            obsessing: [
+                { percent: 10, text: '🔄 מזהה מחשבות חוזרות...', icon: '🔄' },
+                { percent: 20, text: '🔍 מאתרת את הלופ המנטלי...', icon: '🔍' },
+                { percent: 30, text: '✂️ חותכת את הלופ...', icon: '✂️' },
+                { percent: 40, text: '🔥 שורפת את המחשבות...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את האובססיה...', icon: '💨' },
+                { percent: 60, text: '🧘 מייצבת את המוח...', icon: '🧘' },
+                { percent: 70, text: '🌿 מנקה את המחשבה...', icon: '🌿' },
+                { percent: 80, text: '☀️ ממלאה במחשבות חיוביות...', icon: '☀️' },
+                { percent: 90, text: '✨ משלימה את הניקוי...', icon: '✨' },
+                { percent: 100, text: '✅ המחשבות החוזרות הוסרו!', icon: '🧠' }
+            ],
+            blame: [
+                { percent: 10, text: '👆 מזהה האשמה עצמית...', icon: '👆' },
+                { percent: 20, text: '🔍 מאתרת את מקור האשמה...', icon: '🔍' },
+                { percent: 30, text: '📝 רושמת את כל ההאשמות...', icon: '📝' },
+                { percent: 40, text: '🔥 שורפת את האשמה...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את האשמה...', icon: '💨' },
+                { percent: 60, text: '💗 מחבקת את עצמך...', icon: '💗' },
+                { percent: 70, text: '🌸 מתקינה חמלה עצמית...', icon: '🌸' },
+                { percent: 80, text: '✨ מתקינה סליחה...', icon: '✨' },
+                { percent: 90, text: '💜 משלימה את הריפוי...', icon: '💜' },
+                { percent: 100, text: '✅ ההאשמה העצמית הוסרה!', icon: '💗' }
+            ],
+            rejection: [
+                { percent: 10, text: '🚫 מזהה תחושת דחיה...', icon: '🚫' },
+                { percent: 20, text: '🔍 מאתרת את מקור הדחיה...', icon: '🔍' },
+                { percent: 30, text: '📦 אוספת את כל תחושות הדחיה...', icon: '📦' },
+                { percent: 40, text: '🔥 שורפת את הדחיה...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את הפגיעה...', icon: '💨' },
+                { percent: 60, text: '💗 ממלאה בקבלה עצמית...', icon: '💗' },
+                { percent: 70, text: '👑 מתקינה ערך עצמי...', icon: '👑' },
+                { percent: 80, text: '✨ מתקינה ידיעה שאת ראויה...', icon: '✨' },
+                { percent: 90, text: '💜 משלימה את הריפוי...', icon: '💜' },
+                { percent: 100, text: '✅ תחושת הדחיה הוסרה!', icon: '💖' }
+            ],
+            notEnough: [
+                { percent: 10, text: '📉 מזהה תחושת "לא מספיק"...', icon: '📉' },
+                { percent: 20, text: '🔍 מאתרת את מקור התחושה...', icon: '🔍' },
+                { percent: 30, text: '📦 אוספת את כל התחושות...', icon: '📦' },
+                { percent: 40, text: '🔥 שורפת את חוסר הערך...', icon: '🔥' },
+                { percent: 50, text: '💨 משחררת את הביקורת...', icon: '💨' },
+                { percent: 60, text: '💎 מגלה את הערך האמיתי...', icon: '💎' },
+                { percent: 70, text: '👑 מתקינה ידיעת מושלמות...', icon: '👑' },
+                { percent: 80, text: '✨ מתקינה "אני מספיק"...', icon: '✨' },
+                { percent: 90, text: '💜 משלימה את הריפוי...', icon: '💜' },
+                { percent: 100, text: '✅ תחושת "לא מספיק" הוסרה!', icon: '💎' }
+            ],
+            selfLove: [
+                { percent: 10, text: '💗 מתחילה התקנת אהבה עצמית...', icon: '💗' },
+                { percent: 20, text: '🌱 מכינה את הקרקע בלב...', icon: '🌱' },
+                { percent: 30, text: '💧 משקה בחמלה...', icon: '💧' },
+                { percent: 40, text: '☀️ מאירה באור אהבה...', icon: '☀️' },
+                { percent: 50, text: '🌸 צומחת אהבה עצמית...', icon: '🌸' },
+                { percent: 60, text: '💜 מעמיקה את האהבה...', icon: '💜' },
+                { percent: 70, text: '👑 מכתירה אותך במלכות...', icon: '👑' },
+                { percent: 80, text: '✨ מחזקת את האהבה...', icon: '✨' },
+                { percent: 90, text: '💖 משלימה את ההתקנה...', icon: '💖' },
+                { percent: 100, text: '✅ אהבה עצמית הותקנה!', icon: '💗' }
+            ],
+            closure: [
+                { percent: 10, text: '🚪 מתחילה סגירת מעגל...', icon: '🚪' },
+                { percent: 20, text: '📝 כותבת את סוף הסיפור...', icon: '📝' },
+                { percent: 30, text: '🙏 מברכת על הדרך...', icon: '🙏' },
+                { percent: 40, text: '💔 מקבלת את הסוף...', icon: '💔' },
+                { percent: 50, text: '🕯️ מדליקה נר לזיכרון...', icon: '🕯️' },
+                { percent: 60, text: '🚪 סוגרת את הדלת...', icon: '🚪' },
+                { percent: 70, text: '🔐 נועלת את העבר...', icon: '🔐' },
+                { percent: 80, text: '☀️ פונה לעתיד...', icon: '☀️' },
+                { percent: 90, text: '✨ משלימה את הסגירה...', icon: '✨' },
+                { percent: 100, text: '✅ סגירת מעגל הושלמה!', icon: '🚪' }
+            ],
+            newBeginning: [
+                { percent: 10, text: '🌅 מתחילה התחלה חדשה...', icon: '🌅' },
+                { percent: 20, text: '🧹 מנקה את העבר...', icon: '🧹' },
+                { percent: 30, text: '🌱 זורעת זרעים חדשים...', icon: '🌱' },
+                { percent: 40, text: '💧 משקה בתקווה...', icon: '💧' },
+                { percent: 50, text: '☀️ מאירה את הדרך...', icon: '☀️' },
+                { percent: 60, text: '🦋 מתעוררת מחדש...', icon: '🦋' },
+                { percent: 70, text: '🌈 צובעת את העתיד...', icon: '🌈' },
+                { percent: 80, text: '✨ מזרימה התרגשות...', icon: '✨' },
+                { percent: 90, text: '💜 משלימה את ההתחלה...', icon: '💜' },
+                { percent: 100, text: '✅ התחלה חדשה הותקנה!', icon: '🌅' }
+            ],
+            freedom: [
+                { percent: 10, text: '🦋 מתחילה התקנת חופש...', icon: '🦋' },
+                { percent: 20, text: '⛓️ מסירה כבלים...', icon: '⛓️' },
+                { percent: 30, text: '💨 משחררת את הנפש...', icon: '💨' },
+                { percent: 40, text: '🌬️ נושמת אוויר חדש...', icon: '🌬️' },
+                { percent: 50, text: '☁️ מרחפת בחופשיות...', icon: '☁️' },
+                { percent: 60, text: '🌈 פורשת כנפיים...', icon: '🌈' },
+                { percent: 70, text: '✨ מתמלאה בקלילות...', icon: '✨' },
+                { percent: 80, text: '🎉 חוגגת את החופש...', icon: '🎉' },
+                { percent: 90, text: '💜 משלימה את השחרור...', icon: '💜' },
+                { percent: 100, text: '✅ חופש ושחרור הותקנו!', icon: '🦋' }
+            ],
+            fullHealing: [
+                { percent: 10, text: '🌟 מתחילה ריפוי מלא...', icon: '🌟' },
+                { percent: 20, text: '💔 מרפאה את הלב...', icon: '💔' },
+                { percent: 30, text: '😢 משחררת את הגעגועים...', icon: '😢' },
+                { percent: 40, text: '⛓️ מנתקת היקשרויות...', icon: '⛓️' },
+                { percent: 50, text: '🔄 מנקה מחשבות חוזרות...', icon: '🔄' },
+                { percent: 60, text: '💗 מתקינה אהבה עצמית...', icon: '💗' },
+                { percent: 70, text: '🚪 סוגרת את המעגל...', icon: '🚪' },
+                { percent: 80, text: '🌅 פותחת התחלה חדשה...', icon: '🌅' },
+                { percent: 90, text: '🦋 מתקינה חופש...', icon: '🦋' },
+                { percent: 100, text: '✅ הריפוי המלא הושלם!', icon: '🌟' }
+            ]
+        };
+        
+        function startProcess(type) {
+            document.getElementById(type + 'Overlay').classList.add('active');
+            document.getElementById(type + 'Progress').style.width = '0%';
+            document.getElementById(type + 'Complete').classList.remove('show');
+            document.getElementById(type + 'Btn').disabled = false;
+            
+            const btnText = type === 'selfLove' || type === 'closure' || type === 'newBeginning' || type === 'freedom' 
+                ? '💗 התחל/י התקנה' 
+                : type === 'fullHealing' 
+                    ? '🌟 התחל/י ריפוי מלא'
+                    : type === 'emergency'
+                        ? '🦋 התחל/י עכשיו'
+                        : '🗑️ התחל/י הסרה';
+            document.getElementById(type + 'Btn').textContent = btnText;
+        }
+        
+        function closeOverlay(type) {
+            document.getElementById(type + 'Overlay').classList.remove('active');
+        }
+        
+        function runProcess(type) {
+            const btn = document.getElementById(type + 'Btn');
+            const progress = document.getElementById(type + 'Progress');
+            const text = document.getElementById(type + 'Text');
+            const icon = document.getElementById(type + 'Icon');
+            const stages = processStages[type];
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ בתהליך...';
+            
+            let stage = 0;
+            const interval = setInterval(() => {
+                if (stage < stages.length) {
+                    progress.style.width = stages[stage].percent + '%';
+                    text.textContent = stages[stage].text;
+                    icon.textContent = stages[stage].icon;
+                    stage++;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById(type + 'Complete').classList.add('show');
+                    btn.disabled = false;
+                    
+                    const btnText = type === 'selfLove' || type === 'closure' || type === 'newBeginning' || type === 'freedom' 
+                        ? '💗 התחל/י התקנה' 
+                        : type === 'fullHealing' 
+                            ? '🌟 התחל/י ריפוי מלא'
+                            : type === 'emergency'
+                                ? '🦋 התחל/י עכשיו'
+                                : '🗑️ התחל/י הסרה';
+                    btn.textContent = btnText;
+                }
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
